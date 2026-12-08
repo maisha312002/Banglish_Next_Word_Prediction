@@ -1,0 +1,6 @@
+# install inside the same conda environment you used for the notebook (it already has torch + transformers)
+fastapi>=0.110
+uvicorn>=0.29
+torch
+transformers
+numpy

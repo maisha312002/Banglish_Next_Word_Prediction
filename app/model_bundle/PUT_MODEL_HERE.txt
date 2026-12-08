@@ -1,0 +1,1 @@
+Put the exported folder outputs\app_bundle_<run> here: copy its contents (model, normalization.json, config.json) into this folder.

@@ -1,0 +1,11 @@
+# Notebook (install PyTorch with CUDA first: https://pytorch.org/get-started/locally/)
+torch
+transformers
+numpy
+pandas
+scikit-learn
+scipy
+matplotlib
+openpyxl
+tqdm
+jupyter

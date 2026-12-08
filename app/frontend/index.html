@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banglish Keys</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="wrap header">
+  <div class="brand">
+    <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect x="2" y="2" width="32" height="32" rx="9" fill="#0F766E"/><rect x="8" y="8" width="20" height="17" rx="5" fill="#fff"/><rect x="8" y="26" width="20" height="3" rx="1.5" fill="#fff" opacity=".55"/></svg>
+    <span>Banglish Keys</span>
+  </div>
+  <nav class="nav">
+    <a href="#how">How it works</a>
+    <a href="#privacy">Privacy</a>
+    <span id="status" class="status status-wait" role="status">Connecting…</span>
+  </nav>
+</header>
+
+<section class="wrap hero">
+  <div class="eyebrow">Explainable federated next-word prediction</div>
+  <h1>Type Banglish. The next word is already there.</h1>
+  <p>Use your own keyboard or tap the keys. Suggestions come from BanglishBERT trained with federated learning, and every suggestion shows which words caused it.</p>
+</section>
+
+<main class="wrap app" id="try">
+  <section class="device" aria-label="Keyboard">
+    <div class="sent" id="sent" aria-live="polite"></div>
+
+    <div class="compose">
+      <label for="msg" class="label">Your message</label>
+      <textarea id="msg" rows="3" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Start typing in Banglish… e.g. ami tomake" autofocus></textarea>
+      <div class="hint"><kbd>Tab</kbd> accepts the first suggestion · <kbd>Enter</kbd> sends · click a suggestion to use it</div>
+    </div>
+
+    <div class="bar" id="bar" aria-label="Suggestions"></div>
+
+    <div class="keyboard" id="keyboard"></div>
+  </section>
+
+  <aside class="panel">
+    <div>
+      <div class="panel-head">
+        <h2>Top 5 predictions</h2>
+        <span class="latency" id="latency"></span>
+      </div>
+      <div id="top5" class="top5"></div>
+    </div>
+
+    <div class="sep">
+      <h2>Confidence</h2>
+      <p class="muted">How sure the model is about its best word. This is not an explanation; that comes next.</p>
+      <div class="meter-row">
+        <span class="meter"><span id="conf-bar" class="meter-fill amber"></span></span>
+        <span id="conf" class="meter-value">–</span>
+      </div>
+    </div>
+
+    <div class="sep">
+      <h2>Why <span id="why-word" class="why-word">this word</span>? (SHAP)</h2>
+      <p class="muted">How much each word you typed pushed the model toward the suggestion. Green pushes toward it, orange pushes away.</p>
+      <div id="shap" class="shap"><p class="muted">Type a word or two to see which ones drive the suggestion.</p></div>
+      <p id="shap-note" class="tiny"></p>
+    </div>
+
+    <div class="sep stats">
+      <div><span class="stat" id="kss">0%</span><span class="stat-label">keystrokes saved</span></div>
+      <div><span class="stat" id="accepted">0</span><span class="stat-label">suggestions used</span></div>
+    </div>
+  </aside>
+</main>
+
+<section class="how" id="how">
+  <div class="wrap">
+    <h2 class="section-title">How it works</h2>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>You type</h3><p>Your text is cleaned and normalized with the same rules and Banglish dictionary used in training, so <em>bhalo</em> and <em>valo</em> mean the same word.</p></div>
+      <div class="step"><div class="num">2</div><h3>BanglishBERT predicts</h3><p>The model reads your words with a [MASK] at the end and ranks the most likely next words, with their probability.</p></div>
+      <div class="step"><div class="num">3</div><h3>SHAP shows why</h3><p>Exact Shapley values show how much each of your words contributed to the top suggestion.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap privacy-wrap" id="privacy">
+  <div class="privacy">
+    <div class="privacy-text">
+      <h2>Your messages stay on your device.</h2>
+      <p>The model was trained with federated learning: each device trained on its own text and sent back only model weights, which the server averaged (FedAvg). Raw text was never uploaded.</p>
+    </div>
+    <div class="flow">
+      <div class="pill">Device: trains locally</div>
+      <svg width="28" height="20" viewBox="0 0 28 20" fill="none" stroke="#CDE5E1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10h22M18 4l6 6-6 6"/></svg>
+      <div class="pill">Server: averages weights</div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span>CSE 400 thesis · Explainable Federated Learning for Banglish Next-Word Prediction using BanglishBERT</span>
+    <span id="model-info"></span>
+  </div>
+</footer>
+
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
