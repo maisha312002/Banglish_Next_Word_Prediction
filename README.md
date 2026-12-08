@@ -2,7 +2,7 @@
 
 CSE 400 thesis project. A next-word prediction model for **Banglish** (Bangla written in the Latin alphabet, e.g. *ami tomake onek valobashi*) that is trained with **federated learning**, so the users' text never leaves their device, and whose predictions are explained with **SHAP** and **attention**.
 
-**Live demo:** `<add your Hugging Face Space link here>`
+**Live demo:** (https://maishanoor230-banglish-keys.static.hf.space/index.html#privacy)
 
 ---
 
